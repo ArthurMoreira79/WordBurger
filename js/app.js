@@ -3,9 +3,10 @@
 
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const $=id=>document.getElementById(id);
+/* o carrinho vive só enquanto a página está aberta: cada acesso começa vazio */
 let cart={};
-try{cart=JSON.parse(localStorage.getItem("wb-cart")||"{}")||{}}catch(e){cart={}}
-function save(){try{localStorage.setItem("wb-cart",JSON.stringify(cart))}catch(e){}}
+try{localStorage.removeItem("wb-cart")}catch(e){}
+function save(){}
 /* Chaves do carrinho: hambúrguer "id|tamanho|adicional,adicional"; bebida "id" ou "id|sabor". */
 function itemInfo(k){const [id,a,b]=k.split("|");const m=MENU.find(x=>x.id===id);if(!m)return null;
   if(m.p!==undefined){if(!m.p)return null;const size=Number(a);if(!(size in m.p))return null;
@@ -59,7 +60,7 @@ function render(){
       const fl=[...r.querySelectorAll(".flavors button")];
       fl.forEach((b,i)=>b.onclick=()=>{f=i;fl.forEach((x,j)=>x.setAttribute("aria-pressed",j===f))});
       const b=r.querySelector(".add");b.onclick=()=>add(m.flavors?m.id+"|"+f:m.id,b);
-      $("g-beb").appendChild(r);
+      $(m.cat==="aco"?"g-aco":"g-beb").appendChild(r);
     }
   });
   EXTRAS.forEach(e=>{const r=document.createElement("div");r.className="row";
